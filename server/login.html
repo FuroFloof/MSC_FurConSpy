@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FCS - Login</title>
+    <link rel="stylesheet" href="/assets/styles/main.css">
+    <link rel="stylesheet" href="/assets/styles/login.css">
+    <script defer src="/assets/scripts/main.js"></script>
+    <script defer src="/assets/scripts/login.js"></script>
+</head>
+<body>
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <h2>Login</h2>
+            <input type="password" id="userSecret" placeholder="User Secret">
+            <button onclick="loginUser()">Login</button>
+            <p id="loginError" class="error-message"></p>
+        </div>
+    </div>
+    <nav class="tab-container">
+        <img id="profilePicture" class="profile-icon" src="" alt="Profile Picture">
+        <div class="tab-list" id="tabList"></div>
+    </nav>
+</body>
+</html>

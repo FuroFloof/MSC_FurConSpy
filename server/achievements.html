@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FCS - Achievements</title>
+    <link rel="stylesheet" href="/assets/styles/main.css">
+    <link rel="stylesheet" href="/assets/styles/achievements.css">
+    <script defer src="/assets/scripts/main.js"></script>
+    <script defer src="/assets/scripts/achievements.js"></script>
+</head>
+<body>
+    <div class="achievements-container">
+        <h1>Achievements</h1>
+        
+        <!-- Sorting Dropdowns -->
+        <div class="sort-container">
+            <select id="sortAchievements">
+                <option value="alphabetical">Alphabetically</option>
+                <option value="recentlyAdded">Recently Added</option>
+                <option value="recentlyCompleted">Recently Completed</option>
+                <option value="type">Type</option>
+                <option value="amountCompleted">Amount Completed</option>
+            </select>
+
+            <select id="sortByType" class="hidden">
+                <option value="SpellingBee">Spelling Bee</option>
+                <option value="Code">Code</option>
+                <option value="Crowd">Crowd</option>
+                <option value="Misc">Misc</option>
+            </select>
+        </div>
+
+        <!-- Achievements List -->
+        <div id="achievementsList"></div>
+    </div>
+
+    <!-- Achievement Modal -->
+    <div id="achievementModal" class="modal hidden">
+        <div class="modal-content">
+            <h2 id="modalTitle"></h2>
+            <img id="modalImage" class="modal-image">
+            <p id="modalDescription"></p>
+            <p id="modalInstructions"></p>
+
+            <div class="modal-creator">
+                <img id="modalCreatorPfp" class="creator-pfp">
+                <span id="modalCreatorName"></span>
+            </div>
+
+            <button id="markDoneBtn">Mark as Done</button>
+            <button id="seeDoneBtn">See Who's Done It</button>
+            <button onclick="closeModal('achievementModal')">Close</button>
+        </div>
+    </div>
+
+    <!-- Add Achievement Button -->
+    <button id="addAchievementBtn" class="add-achievement-btn">+</button>
+
+    <!-- Achievement Creation Modal -->
+    <div id="achievementCreateModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Create Achievement</h2>
+            <input type="file" id="achievementImage" accept="image/*">
+            <input type="text" id="achievementName" placeholder="Achievement Name">
+            <textarea id="achievementDescription" placeholder="Description (Optional)"></textarea>
+            <input type="text" id="achievementInstructions" placeholder="Instructions">
+            
+            <select id="achievementType">
+                <option value="SpellingBee">Spelling Bee</option>
+                <option value="Code">Code</option>
+                <option value="Crowd">Crowd</option>
+                <option value="Misc">Misc</option>
+            </select>
+
+            <button id="submitAchievementBtn">Submit</button>
+            <button onclick="closeModal('achievementCreateModal')">Close</button>
+        </div>
+    </div>
+
+
+    <!-- Completion List Modal -->
+    <div id="completionModal" class="modal hidden">
+        <div class="modal-content">
+            <h2>Users Who Completed This</h2>
+            <div id="completionList"></div>
+            <button onclick="closeModal('completionModal')">Close</button>
+        </div>
+    </div>
+
+    <nav class="tab-container">
+        <img id="profilePicture" class="profile-icon" src="" alt="Profile Picture">
+        <div class="tab-list" id="tabList"></div>
+    </nav>
+</body>
+</html>

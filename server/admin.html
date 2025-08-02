@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FCS - Admin Panel</title>
+    <link rel="stylesheet" href="/assets/styles/main.css">
+    <link rel="stylesheet" href="/assets/styles/admin.css">
+    <script defer src="/assets/scripts/main.js"></script>
+    <script defer src="/assets/scripts/admin.js"></script>
+</head>
+<body>
+    <div id="adminAuthModal" class="modal">
+        <div class="modal-content">
+            <h2>Enter Admin Password</h2>
+            <input type="password" id="adminPassword" placeholder="Admin Password">
+            <button onclick="verifyAdminPassword()">Submit</button>
+            <p id="authError" class="error-message"></p>
+        </div>
+    </div>
+    
+    <div id="adminPanel" class="hidden">
+        <h1>Admin Panel</h1>
+        <button onclick="openModal('createCon')">Create Con</button>
+        <button onclick="openModal('createMap')">Create Map</button>
+        <button onclick="openModal('createUser')">Create User</button>
+        <button onclick="openModal('updateProfilePic')">Update User Profile Picture</button>
+        <button onclick="openModal('removeAchievement')">Remove Achievement</button>
+        <button onclick="openModal('removePoi')">Remove POI</button>
+        <button onclick="openModal('removeMap')">Remove Map</button>
+        <br><br><br><br><br><br>
+        <button onclick="showData('showCons', fetchCons)">Show Cons</button>
+        <button onclick="showData('showUsers', fetchUsers)">Show Users</button>
+        <button onclick="showData('showAchievements', fetchAchievements)">Show Achievements</button>
+        <button onclick="showData('showPois', fetchPOIs)">Show POIs</button>
+        <button onclick="showData('showMaps', fetchMaps)">Show Maps</button>
+    </div>
+    
+    <div id="modals">
+        <div id="createCon" class="modal">
+            <div class="modal-content">
+                <h2>Create Con</h2>
+                <input type="text" id="conName" placeholder="Con Name">
+                <input type="number" id="conYear" placeholder="Con Year">
+                <button onclick="submitData('createCon')">Submit</button>
+                <button onclick="closeModal('createCon')">Close</button>
+            </div>
+        </div>
+
+        <div id="createMap" class="modal">
+            <div class="modal-content">
+                <h2>Create Map</h2>
+                <input type="text" id="mapName" placeholder="Map Name">
+                <input type="number" id="mapFloor" placeholder="Map Floor">
+                <input type="text" id="mapConName" placeholder="Con Name">
+                <input type="file" id="mapImage">
+                <button onclick="submitData('createMap')">Submit</button>
+                <button onclick="closeModal('createMap')">Close</button>
+            </div>
+        </div>
+
+        <div id="createUser" class="modal">
+            <div class="modal-content">
+                <h2>Create User</h2>
+                <input type="text" id="userDisplayName" placeholder="User Display Name">
+                <input type="text" id="userSecret" placeholder="User Secret">
+                <button onclick="submitData('createUser')">Submit</button>
+                <button onclick="closeModal('createUser')">Close</button>
+            </div>
+        </div>
+
+        <div id="updateProfilePic" class="modal">
+            <div class="modal-content">
+                <h2>Update User Profile Picture</h2>
+                <input type="text" id="profileUserSecret" placeholder="User Secret">
+                <input type="file" id="profilePic">
+                <button onclick="submitData('updateProfilePic')">Submit</button>
+                <button onclick="closeModal('updateProfilePic')">Close</button>
+            </div>
+        </div>
+
+        <div id="removeAchievement" class="modal">
+            <div class="modal-content">
+                <h2>Remove Achievement</h2>
+                <input type="number" id="achievementId" placeholder="Achievement ID">
+                <button onclick="submitData('removeAchievement')">Submit</button>
+                <button onclick="closeModal('removeAchievement')">Close</button>
+            </div>
+        </div>
+
+        <div id="removePoi" class="modal">
+            <div class="modal-content">
+                <h2>Remove POI</h2>
+                <input type="number" id="poiId" placeholder="POI ID">
+                <button onclick="submitData('removePoi')">Submit</button>
+                <button onclick="closeModal('removePoi')">Close</button>
+            </div>
+        </div>
+
+        <div id="removeMap" class="modal">
+            <div class="modal-content">
+                <h2>Remove Map</h2>
+                <input type="text" id="removeMapConName" placeholder="Con Name">
+                <input type="number" id="removeMapFloor" placeholder="Floor">
+                <button onclick="submitData('removeMap')">Submit</button>
+                <button onclick="closeModal('removeMap')">Close</button>
+            </div>
+        </div>
+
+        <div id="showCons" class="modal">
+            <div class="modal-content">
+                <h2>Cons</h2>
+                <pre id="showConsContent"></pre>
+                <button onclick="closeModal('showCons')">Close</button>
+            </div>
+        </div>
+
+        <div id="showUsers" class="modal">
+            <div class="modal-content">
+                <h2>Users</h2>
+                <pre id="showUsersContent"></pre>
+                <button onclick="closeModal('showUsers')">Close</button>
+            </div>
+        </div>
+
+        <div id="showAchievements" class="modal">
+            <div class="modal-content">
+                <h2>Achievements</h2>
+                <pre id="showAchievementsContent"></pre>
+                <button onclick="closeModal('showAchievements')">Close</button>
+            </div>
+        </div>
+
+        <div id="showPois" class="modal">
+            <div class="modal-content">
+                <h2>POIs</h2>
+                <pre id="showPoisContent"></pre>
+                <button onclick="closeModal('showPois')">Close</button>
+            </div>
+        </div>
+
+        <div id="showMaps" class="modal">
+            <div class="modal-content">
+                <h2>Maps</h2>
+                <pre id="showMapsContent"></pre>
+                <button onclick="closeModal('showMaps')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <nav class="tab-container">
+        <img id="profilePicture" class="profile-icon" src="" alt="Profile Picture">
+        <div class="tab-list" id="tabList"></div>
+    </nav>
+</body>
+</html>
